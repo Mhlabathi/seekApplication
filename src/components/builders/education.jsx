@@ -1,6 +1,6 @@
-import '../styles/education.css';
+import '../../styles/education.css';
 import { useState } from 'react';
-import EduDashboard from './eduDashboard';
+import EduDashboard from '../reviewers/eduDashboard';
 
 export default function Education(){
     const [educationData, setEducationData] = useState(null);
@@ -12,7 +12,7 @@ export default function Education(){
     return (
         <>
             <h3>Education Details</h3>
-            <div className="education-container">
+            <div className="education-builder-container">
                 <EducationDetails onSave={handleSaveEducationData} />
                 {educationData && <EduDashboard educationForm={educationData} />}
             </div>

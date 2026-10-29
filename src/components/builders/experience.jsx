@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import ExpDashboard from './expDashboard';
+import ExpDashboard from '../reviewers/expDashboard';
 
 export default function Experience(){
     const [experienceDetails, setExperienceDetails] = useState(null);

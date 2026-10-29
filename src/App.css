@@ -1,10 +1,32 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+
+:root{
+  --base-color: rgba(244, 173, 213, 0.99);
+
 }
 
-div {
-  color:black;
+.container {
+  background: oklch(from var(--base-color) calc(l * 2) calc(c * 2) calc(h * 5));
+  width: 100vw;
+  height: 100vh;
+  border: red solid 2px;
+  display:flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.review-section-container,
+.builder-section-container
+{
+  margin: .5em;
+  width: 50%;
+  border: 2px black solid;
+}
+
+.review-section-container{
+  grid-area: "review";
+}
+
+.builder-section-container{
+  grid-area: 'builder';
 }
