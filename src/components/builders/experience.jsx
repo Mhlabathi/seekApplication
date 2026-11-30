@@ -1,23 +1,23 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import ExpDashboard from '../reviewers/expDashboard';
+import { CVDispatchContext } from '../cvContext';
 
-export default function Experience(){
-    const [experienceDetails, setExperienceDetails] = useState(null);
+// export default function Experience(){
+//     const [experienceDetails, setExperienceDetails] = useState(null);
 
-    const handleSaveExperience = (data) => {
-        setExperienceDetails(data);
-    }
+//     const handleSaveExperience = (data) => {
+//         setExperienceDetails(data);
+//     }
 
-    return (
-        <>
-            <h3>Practical Experience</h3>
-            <ExperienceDetails onSave={handleSaveExperience} />
-            { experienceDetails && <ExpDashboard experienceForm={experienceDetails}/>}
-        </>
-    )
-}
+//     return (
+//         <>
+//             <h3>Practical Experience</h3>
+//             <ExperienceDetails onSave={handleSaveExperience} />
+//         </>
+//     )
+// }
 
-function ExperienceDetails({ onSave }){
+export default function ExperienceDetails(){
     const [experienceForm, setExperienceForm] = useState({
             company:'',
             position: '',
@@ -26,6 +26,7 @@ function ExperienceDetails({ onSave }){
             end: ''
         });
         const [isDisabled, setIsDisabled] = useState(false);
+        const dispatch = useContext(CVDispatchContext);
         
         const updateField = (field, value) => {
             setExperienceForm(prev => ({
@@ -37,7 +38,11 @@ function ExperienceDetails({ onSave }){
         const handleSubmit = (e) => {
             e.preventDefault();
             if (experienceForm.company && experienceForm.position && experienceForm.responsibility && experienceForm.start && experienceForm.end ) {
-                onSave(experienceForm);
+                // onSave(experienceForm);
+                dispatch({
+                    type: 'SAVE_EXPERIENCE',
+                    experience: experienceForm
+                })
             } else {
                 alert('Please fill in all fields');
             }
@@ -54,6 +59,22 @@ function ExperienceDetails({ onSave }){
                 setIsDisabled(!isDisabled);
             else return;
         }
+
+        const clearFields = async () => {
+            const newForm = {
+                company:'',
+                position: '',
+                responsibility:'',
+                start: '',
+                end: ''
+            }
+            await setExperienceForm(newForm);
+            ableFields();
+        }
+
+        // const appendExperience = () => {
+
+        // }
 
 
     return (
@@ -120,9 +141,13 @@ function ExperienceDetails({ onSave }){
                         >Save experience details
                     </button>
                     <button type='text'
-                        onClick={ableFields}
+                        onClick={clearFields}
                         >Edit
                     </button>
+                    {/* <button type='text'
+                        onClick={ableFields, appendExperience}
+                        >+
+                    </button> */}
                 </div>
             </form>
         </div>

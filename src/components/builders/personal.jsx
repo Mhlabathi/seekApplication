@@ -4,28 +4,27 @@ import Dashboard from '../reviewers/dashboard';
 import { CVContext, CVDispatchContext } from '../cvContext';
 
 
-export default function Personal(){
-    const [personalData, setPersonalData] = useState(null);
-    // const [tasks, dispatch] = useReducer(formReducer, initialForm );
-    // const tasks = useContext(CVContext);
+// export default function Personal(){
+//     const [personalData, setPersonalData] = useState(null);
+//     // const [tasks, dispatch] = useReducer(formReducer, initialForm );
+//     // const tasks = useContext(CVContext);
 
-    const handleSavePersonalData = (data) => {
-        setPersonalData(data);
+//     const handleSavePersonalData = (data) => {
+//         setPersonalData(data);
 
-    };
+//     };
     
-    return (
-        <div className='personalDetails'>
-            <h3>Personal Details</h3>
-            <div className="personal-container">
-                <PersonalForm onSave={handleSavePersonalData} />
-                {personalData && <Dashboard />}
-            </div>
-        </div>
-    );
-}
+//     return (
+//         <div className='personalDetails'>
+//             <h3>Personal Details</h3>
+//             <div className="personal-container">
+//                 <PersonalForm onSave={handleSavePersonalData} />
+//             </div>
+//         </div>
+//     );
+// }
 
-function PersonalForm({ onSave }){
+export default function PersonalDetails(){
     const [personalForm, setPersonalForm] = useState({
         name:'',
         surname: '',
@@ -50,7 +49,7 @@ function PersonalForm({ onSave }){
     const handleSubmit = (e) => {
         e.preventDefault();
         if (personalForm.name && personalForm.surname && personalForm.email && personalForm.id && personalForm.number && personalForm.summary) {
-            onSave(personalForm);
+            // onSave(personalForm);
             dispatch({
                 type: 'SAVE_PERSONAL',
                 personal: personalForm

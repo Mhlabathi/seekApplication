@@ -1,26 +1,26 @@
 import '../../styles/education.css';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import EduDashboard from '../reviewers/eduDashboard';
+import { CVDispatchContext } from '../cvContext';
 
-export default function Education(){
-    const [educationData, setEducationData] = useState(null);
+// export function Education(){
+//     const [educationData, setEducationData] = useState(null);
 
-    const handleSaveEducationData = (data) => {
-        setEducationData(data);
-    }
+//     const handleSaveEducationData = (data) => {
+//         setEducationData(data);
+//     }
 
-    return (
-        <>
-            <h3>Education Details</h3>
-            <div className="education-builder-container">
-                <EducationDetails onSave={handleSaveEducationData} />
-                {educationData && <EduDashboard educationForm={educationData} />}
-            </div>
-        </>
-    );
-}
+//     return (
+//         <>
+//             <h3>Education Details</h3>
+//             <div className="education-builder-container">
+//                 <EducationDetails onSave={handleSaveEducationData} />
+//             </div>
+//         </>
+//     );
+// }
 
-function EducationDetails({ onSave }){
+export default function EducationDetails(){
     const [educationForm, setEducationForm] = useState({
         course:'',
         school: '',
@@ -28,6 +28,7 @@ function EducationDetails({ onSave }){
         end: ''
     });
     const [isDisabled, setIsDisabled] = useState(false);
+    const dispatch = useContext(CVDispatchContext);
     
     const updateField = (field, value) => {
         setEducationForm(prev => ({
@@ -39,7 +40,11 @@ function EducationDetails({ onSave }){
     const handleSubmit = (e) => {
         e.preventDefault();
         if (educationForm.course && educationForm.school && educationForm.start && educationForm.end ) {
-            onSave(educationForm);
+            // onSave(educationForm);
+            dispatch({
+                type: 'SAVE_EDUCATION',
+                education: educationForm
+            })
         } else {
             alert('Please fill in all fields');
         }
