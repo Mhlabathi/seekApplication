@@ -1,34 +1,42 @@
-import { useState } from 'react';
-import '../styles/personal.css';
-import Dashboard from './dashboard';
+import '../../styles/personal.css';
+import { useState, useContext } from 'react';
+import Dashboard from '../reviewers/dashboard';
+import { CVContext, CVDispatchContext } from '../cvContext';
 
 
-export default function Personal(){
-    const [personalData, setPersonalData] = useState(null);
+// export default function Personal(){
+//     const [personalData, setPersonalData] = useState(null);
+//     // const [tasks, dispatch] = useReducer(formReducer, initialForm );
+//     // const tasks = useContext(CVContext);
 
-    const handleSavePersonalData = (data) => {
-        setPersonalData(data);
-    };
+//     const handleSavePersonalData = (data) => {
+//         setPersonalData(data);
+
+//     };
     
-    return (
-        <div className='personalDetails'>
-            <h3>Personal Details</h3>
-            <div className="personal-container">
-                <PersonalForm onSave={handleSavePersonalData} />
-                {personalData && <Dashboard personalForm={personalData} />}
-            </div>
-        </div>
-    );
-}
+//     return (
+//         <div className='personalDetails'>
+//             <h3>Personal Details</h3>
+//             <div className="personal-container">
+//                 <PersonalForm onSave={handleSavePersonalData} />
+//             </div>
+//         </div>
+//     );
+// }
 
-function PersonalForm({ onSave }){
+export default function PersonalDetails(){
     const [personalForm, setPersonalForm] = useState({
         name:'',
         surname: '',
         id: '',
+        address: '',
         email: '',
-        number: ''
+        number: '',
+        summary: ''
     });
+    // const tasks = useContext(CVContext);
+    const dispatch = useContext(CVDispatchContext);
+    
     const [isDisabled, setIsDisabled] = useState(false);
     
     const updateField = (field, value) => {
@@ -40,8 +48,12 @@ function PersonalForm({ onSave }){
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        if (personalForm.name && personalForm.surname && personalForm.email && personalForm.id && personalForm.number) {
-            onSave(personalForm);
+        if (personalForm.name && personalForm.surname && personalForm.email && personalForm.id && personalForm.number && personalForm.summary) {
+            // onSave(personalForm);
+            dispatch({
+                type: 'SAVE_PERSONAL',
+                personal: personalForm
+            })
         } else {
             alert('Please fill in all fields');
         }
@@ -117,6 +129,18 @@ function PersonalForm({ onSave }){
                         placeholder="Phone number"
                         value={personalForm.number}
                         onChange={(e) => updateField('number', e.target.value)}
+                        disabled={isDisabled}
+                        required
+                        >
+                    </input>
+                </div>
+                <div className='label-block'>
+                    <label htmlFor="number">Phone number:</label>
+                    <input type="text"
+                        id="number"
+                        placeholder="Career Summary"
+                        value={personalForm.summary}
+                        onChange={(e) => updateField('summary', e.target.value)}
                         disabled={isDisabled}
                         required
                         >

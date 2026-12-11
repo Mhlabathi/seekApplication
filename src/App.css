@@ -1,10 +1,60 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+
+:root{
+  --base-color: rgba(244, 173, 213, 0.99);
+  margin: 0px;
+
 }
 
-div {
-  color:black;
+.container {
+  display:flex;
+  flex-wrap: wrap;
+  margin-top: -8px;
+  padding: 3em;
+  background: oklch(from var(--base-color) calc(l * 2) calc(c * 2) calc(h * 5));
+  min-width:80%;
+  height: auto;
+  gap: 2em;
+  justify-content: center;
+  align-items: start;
+}
+
+h3{
+  font-family: sans-serif;
+}
+
+.review-section-container,
+.builder-section-container
+{
+  /* position: relative; */
+  flex: 1 ;
+  box-sizing: border-box;
+  margin: .5em;
+  padding: 2em;
+  width: 50%;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 0px 0px 5px 2px oklch(from var(--base-color) calc(l * 2) calc(c * 5) calc(h * 5));
+
+}
+
+/* .review-section-container{
+  border: black solid 2px;
+}
+
+.builder-section-container{
+  border: black solid 2px;
+} */
+
+button{
+  padding: 1em;
+  margin: 1em;
+  background-color: oklch(from var(--base-color) calc(l * 3) calc(c * 5) calc(h *4));
+  box-shadow: 0px 0px 2px 0px;
+  border: none;
+  border-radius: 5px;
+}
+
+button:hover{
+  margin: 1.2em;
+  box-shadow: 0px 0px 2px 3px;
 }
